@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: micropdf-app
+    ports:
+      - "4000:4000"
+    environment:
+      APP_PORT: 4000
+      MINIO_ENDPOINT: minio.v2202309206402238919.luckysrv.de:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+      MINIO_BUCKET: books
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq.v2202309206402238919.luckysrv.de:5672/
+      FONT_PATH: assets/fonts/Roboto/Roboto-Medium.ttf
