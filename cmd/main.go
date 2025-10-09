@@ -68,13 +68,14 @@ func buildDefaultServices() (mq.DefaultServices, error) {
 
 	// Read configuration from env
 	minioEndpoint := os.Getenv("MINIO_ENDPOINT")
+	minioEndpointPort := os.Getenv("MINIO_ENDPOINT_PORT")
 	minioAccess := os.Getenv("MINIO_ACCESS_KEY")
 	minioSecret := os.Getenv("MINIO_SECRET_KEY")
 	minioBucket := os.Getenv("MINIO_BUCKET")
 	rabbitURL := os.Getenv("RABBITMQ_URL")
 	fontPath := os.Getenv("FONT_PATH")
 
-	if minioEndpoint == "" || minioAccess == "" || minioSecret == "" || minioBucket == "" || rabbitURL == "" || fontPath == "" {
+	if minioEndpoint == "" || minioEndpointPort == "" || minioAccess == "" || minioSecret == "" || minioBucket == "" || rabbitURL == "" || fontPath == "" {
 		log.Fatal("missing required environment variables (MINIO_*, RABBITMQ_URL, FONT_PATH)")
 	}
 
@@ -97,7 +98,8 @@ func buildDefaultServices() (mq.DefaultServices, error) {
 	services.RabbitMQ = rabbitMQ
 
 	// Init MinIO client
-	minioClient, err := storage.NewMinioClient(minioEndpoint, minioAccess, minioSecret, minioBucket)
+	fmt.Println(minioEndpoint + ":" + minioEndpointPort)
+	minioClient, err := storage.NewMinioClient(minioEndpoint+":"+minioEndpointPort, minioAccess, minioSecret, minioBucket)
 	if err != nil {
 		log.Fatalf("minio init error: %v", err)
 		return services, err
